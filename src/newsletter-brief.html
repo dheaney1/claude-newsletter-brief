@@ -1,0 +1,1386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Morning newsletter brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#EEF1F5;--ink:#17202D;--muted:#586474;--rule:#D2D8E0;--panel:#E3E8EF;
+  --band:#102544;--band-ink:#EEF3FB;--band-muted:#A9B8D0;--band-rule:rgba(238,243,251,.24);--band-panel:#1A3257;
+  --accent:#1C5BD0;--hot:#E0531A;--pip-off:#C5CDD8;--pip-on:#17202D;
+  --c-cyber:#D6336C;--c-ai_tech:#5C7CFA;--c-business:#37B24D;--c-policy_world:#F59F00;
+  --c-local:#15AABF;--c-science_health:#AE3EC9;--c-lifestyle:#C08B5C;--c-other:#9AA3AE;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  background:var(--band);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0E131A;--ink:#E4E9F0;--muted:#98A3B3;--rule:#263142;--panel:#161E29;
+    --band:#0B1C36;--band-ink:#EEF3FB;--band-muted:#8FA2C2;--band-rule:rgba(238,243,251,.2);--band-panel:#132A4C;
+    --accent:#86AEFF;--hot:#FF8B4D;--pip-off:#2E3949;--pip-on:#E4E9F0;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0E131A;--ink:#E4E9F0;--muted:#98A3B3;--rule:#263142;--panel:#161E29;
+  --band:#0B1C36;--band-ink:#EEF3FB;--band-muted:#8FA2C2;--band-rule:rgba(238,243,251,.2);--band-panel:#132A4C;
+  --accent:#86AEFF;--hot:#FF8B4D;--pip-off:#2E3949;--pip-on:#E4E9F0;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:400 1rem/1.55 var(--sans);-webkit-text-size-adjust:100%}
+a{color:var(--accent);text-underline-offset:2px}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+.band :focus-visible{outline-color:var(--band-ink)}
+.wrap{max-width:44rem;margin:0 auto;padding:0 1.25rem}
+
+/* Band */
+.band{background:var(--band);color:var(--band-ink);padding:1.25rem 0 1.1rem}
+.dayline{display:flex;align-items:center;gap:.5rem;margin:0 0 .35rem}
+.dayhead{margin:0;flex:1 1 auto;min-width:0}
+#dayBtn{background:none;border:0;padding:0;color:var(--band-ink);font:500 2.15rem/1.12 var(--serif);cursor:pointer;text-align:left}
+#dayBtn .chev{display:inline-block;width:.32em;height:.32em;border-right:2px solid var(--band-muted);border-bottom:2px solid var(--band-muted);transform:rotate(45deg);margin:0 0 .22em .35em;vertical-align:middle}
+#dayBtn[aria-expanded="true"] .chev{transform:rotate(-135deg);margin-bottom:0}
+#dayBtn .run{display:block;font:500 .95rem/1.3 var(--sans);color:var(--band-muted);margin-top:.3rem}
+.arrows{display:flex;gap:.4rem;flex:0 0 auto}
+.arrow{background:none;border:1px solid var(--band-rule);color:var(--band-ink);width:2.4rem;height:2.4rem;border-radius:50%;font-size:1.45rem;line-height:1;cursor:pointer;padding:0 0 .15rem}
+.arrow:disabled{opacity:.3;cursor:default}
+.daymenu{background:var(--band-panel);border-radius:8px;margin:.6rem 0 .4rem;padding:.35rem 0;max-height:20rem;overflow-y:auto}
+.daymenu button{display:flex;justify-content:space-between;gap:1rem;width:100%;background:none;border:0;color:var(--band-ink);text-align:left;padding:.55rem 1rem;cursor:pointer;font-size:.98rem}
+.daymenu button:hover,.daymenu button[aria-current="true"]{background:rgba(238,243,251,.08)}
+.daymenu button small{color:var(--band-muted)}
+.edition{margin:0 0 .3rem;font-size:.9rem;color:var(--band-muted)}
+.sub{margin:0 0 1.1rem;font-size:.9rem;color:var(--band-muted)}
+.lede{margin:0;padding:0;list-style:none}
+.lede li{position:relative;padding-left:1.2rem;margin:0 0 .85rem;font:400 1.16rem/1.45 var(--serif)}
+.lede li::before{content:"";position:absolute;left:.15rem;top:.6em;width:.42rem;height:.42rem;border-radius:50%;background:var(--band-muted)}
+.lede .more{font:500 .86rem/1 var(--sans);color:var(--band-ink);margin-left:.45rem;white-space:nowrap;background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.lede.quiet li{color:var(--band-muted)}
+.meta-row{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;margin-top:.9rem}
+.meta{margin:0;font-size:.875rem;color:var(--band-muted);flex:1 1 14rem}
+.btn{border:1px solid var(--rule);background:transparent;border-radius:6px;padding:.4rem .8rem;cursor:pointer;font-size:.9rem;font-weight:500}
+.btn:disabled{opacity:.55;cursor:default}
+.band .btn{border-color:var(--band-rule);color:var(--band-ink)}
+.strip-wrap{margin-top:1rem}
+#strip{display:block;width:100%;height:46px}
+#strip text{font:400 11px var(--sans);fill:var(--band-muted)}
+
+/* Progress */
+#progress{margin-top:1.5rem}
+#progress p{margin:0 0 .5rem;font-size:.95rem}
+.bar{height:4px;background:var(--rule);border-radius:2px;overflow:hidden}
+.bar span{display:block;height:100%;width:0;background:var(--accent);transition:width .4s ease}
+@media (prefers-reduced-motion:reduce){.bar span{transition:none}}
+.notice{margin-top:1.25rem;padding:.75rem 1rem;border-left:3px solid var(--hot);background:var(--panel);font-size:.95rem}
+.notice p{margin:0}
+.notice p+p{margin-top:.4rem}
+
+/* Sections */
+h2{font:600 1.05rem/1.3 var(--sans);margin:2.4rem 0 .5rem;display:flex;align-items:baseline;gap:.5rem}
+h2 .n{font-weight:400;color:var(--muted);font-size:.95rem}
+.sec-note{margin:0 0 .75rem;color:var(--muted);font-size:.92rem}
+.legend{display:flex;align-items:center;gap:.5rem}
+.legend .mini{display:inline-flex;gap:2px}
+.legend .mini i{width:6px;height:6px;border-radius:50%;background:var(--pip-on);display:block}
+.legend .mini i.o{background:var(--hot)}
+
+.needs{list-style:none;margin:0;padding:0}
+.needs li{padding:.65rem 0;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:.25rem .75rem;align-items:baseline}
+.needs li strong{font-weight:600}
+.needs li span{color:var(--muted);font-size:.92rem;flex:1 1 12rem}
+
+.themes{margin:0;padding-left:1.1rem}
+.themes li{margin:.3rem 0}
+
+/* Top stories */
+.stories{list-style:none;margin:0;padding:0}
+.story{display:grid;grid-template-columns:.9rem 1fr;gap:.85rem;padding:1.15rem 0;border-top:1px solid var(--rule)}
+.pips{display:flex;flex-direction:column;gap:4px;padding:.5rem 0 0;background:none;border:0;cursor:pointer;align-items:center;align-self:start}
+.pip{width:7px;height:7px;border-radius:50%;background:var(--pip-off);display:block}
+.pip.on{background:var(--pip-on)}
+.pips.p5 .pip.on{background:var(--hot)}
+.pri-note{display:block;font-size:.82rem;color:var(--muted);margin:0 0 .2rem}
+.story h3{font:500 1.32rem/1.28 var(--serif);margin:0 0 .4rem}
+.story h3:focus{outline:none}
+.story p{margin:0 0 .45rem}
+.why{color:var(--muted)}
+.why strong{color:var(--ink);font-weight:600}
+.from{font-size:.875rem;color:var(--muted);margin:.2rem 0 .1rem}
+.linkbtn{background:none;border:0;padding:0;color:var(--accent);cursor:pointer;font-weight:500;font-size:.92rem;text-decoration:underline;text-underline-offset:2px}
+.story-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem;margin-top:.2rem}
+.tune{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.4rem}
+.tune button{border:1px solid var(--rule);background:transparent;border-radius:999px;padding:.15rem .65rem;font-size:.82rem;color:var(--muted);cursor:pointer}
+.tune button:hover{color:var(--ink);border-color:var(--muted)}
+.tune button:disabled{opacity:.5;cursor:default}
+.tune-msg{display:block;width:100%;font-size:.85rem;color:var(--muted)}
+.tune-msg:empty{display:none}
+.tune-msg button{border:0;padding:0;margin-left:.4rem;color:var(--accent);text-decoration:underline;border-radius:0;font-size:.85rem}
+.detail{background:var(--panel);border-radius:6px;padding:.9rem 1rem;margin-top:.7rem;font-size:.95rem}
+.detail h4{font:600 .95rem/1.35 var(--sans);margin:0 0 .2rem}
+.detail .src{padding:.6rem 0;border-top:1px solid var(--rule)}
+.detail .src:first-of-type{border-top:0;padding-top:0}
+.detail .src p{margin:.15rem 0}
+.detail .bg{margin:0 0 .75rem}
+.detail .bg small{display:block;color:var(--muted);font-size:.8rem}
+.links{display:flex;flex-wrap:wrap;gap:.25rem .9rem;font-size:.875rem;margin-top:.25rem}
+.ask{display:flex;gap:.5rem;margin-top:.8rem;flex-wrap:wrap}
+.ask input{flex:1 1 12rem;min-width:0;padding:.45rem .6rem;border:1px solid var(--rule);border-radius:6px;background:var(--bg)}
+.answer{margin-top:.8rem}
+.answer:empty{display:none}
+.answer p{margin:0 0 .55rem}
+.answer ul{margin:0 0 .55rem;padding-left:1.1rem}
+.answer .wait{color:var(--muted);font-style:italic}
+
+.topic{border-top:1px solid var(--rule)}
+.topic>summary{list-style:none;cursor:pointer;padding:.85rem 0;display:grid;grid-template-columns:.7rem 1fr auto;gap:.15rem .7rem;align-items:baseline}
+.topic>summary::-webkit-details-marker{display:none}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;transform:translateY(-1px)}
+.topic .t-name{font-weight:600}
+.topic .t-count{color:var(--muted);font-size:.9rem}
+.topic .t-take{grid-column:2 / 4;color:var(--muted);font-size:.93rem}
+.items{list-style:none;margin:0 0 .9rem;padding:0 0 0 1.4rem}
+.item{padding:.5rem 0;border-top:1px dashed var(--rule)}
+.item:first-child{border-top:0}
+.item-head{display:block;width:100%;text-align:left;background:none;border:0;padding:0;cursor:pointer}
+.item-head b{font-weight:500}
+.item-head small{display:block;color:var(--muted);font-size:.84rem}
+.item-body{margin-top:.35rem;font-size:.95rem}
+.item-body p{margin:0 0 .3rem}
+
+.all{list-style:none;margin:0;padding:0}
+.all>li{border-top:1px solid var(--rule)}
+.all .row{display:grid;grid-template-columns:3.9rem 1fr;gap:.6rem;padding:.6rem 0;width:100%;text-align:left;background:none;border:0;cursor:pointer}
+.all .time{color:var(--muted);font-size:.85rem;padding-top:.1rem}
+.all .who{font-weight:600;font-size:.93rem}
+.all .subj{display:block;color:var(--muted);font-size:.9rem}
+.all .tag{font-size:.78rem;color:var(--muted);border:1px solid var(--rule);border-radius:4px;padding:0 .3rem;margin-left:.35rem;font-weight:400}
+.all .issue-body{padding:0 0 .8rem 4.5rem;font-size:.93rem}
+.all .issue-body p{margin:0 0 .35rem}
+.all .issue-body ul{margin:0 0 .5rem;padding-left:1rem}
+.muted{color:var(--muted)}
+
+.settings{margin:2.6rem 0 3rem;border-top:1px solid var(--rule)}
+.settings>summary{cursor:pointer;padding:.85rem 0;font-weight:600}
+.field{margin:0 0 1rem}
+.field label{display:block;font-weight:500;margin-bottom:.25rem}
+.field small{display:block;color:var(--muted);font-size:.85rem;margin-top:.2rem}
+.field input,.field select,.field textarea{width:100%;padding:.5rem .6rem;border:1px solid var(--rule);border-radius:6px;background:var(--bg)}
+.field textarea{min-height:7rem;resize:vertical}
+.saved{color:var(--muted);font-size:.9rem;margin-left:.6rem}
+.foot{margin:2.5rem 0 3rem;color:var(--muted);font-size:.85rem}
+[hidden]{display:none !important}
+@media (min-width:44rem){
+  #dayBtn{font-size:2.6rem}
+  .lede li{font-size:1.24rem}
+}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div class="dayline">
+      <h1 class="dayhead"><button id="dayBtn" type="button" aria-expanded="false" aria-controls="dayMenu"><span id="dayText"></span><span class="chev" aria-hidden="true"></span><span class="run" id="runText"></span></button></h1>
+      <div class="arrows">
+        <button class="arrow" id="prevDay" type="button" aria-label="Previous day" disabled>‹</button>
+        <button class="arrow" id="nextDay" type="button" aria-label="Next day" disabled>›</button>
+      </div>
+    </div>
+    <div id="dayMenu" class="daymenu" hidden></div>
+    <p class="sub" id="subLine"></p>
+    <ul class="lede quiet" id="lede"><li>Getting your brief ready…</li></ul>
+    <div class="meta-row">
+      <p class="meta" id="metaLine"></p>
+      <button class="btn" id="refreshBtn" type="button" hidden>Refresh</button>
+    </div>
+    <div class="strip-wrap" id="stripWrap" hidden>
+      <svg id="strip" role="img" aria-label="When each newsletter arrived over the window"></svg>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="progress" hidden aria-live="polite">
+    <p id="progText">Starting…</p>
+    <div class="bar"><span id="progBar"></span></div>
+  </section>
+  <div id="notice" class="notice" hidden></div>
+
+  <section id="needsSec" hidden>
+    <h2>Needs you <span class="n" id="needsN"></span></h2>
+    <ul class="needs" id="needsList"></ul>
+  </section>
+
+  <section id="topSec" hidden>
+    <h2>Top stories <span class="n" id="topN"></span></h2>
+    <p class="sec-note legend"><span class="mini" aria-hidden="true"><i></i><i></i><i></i><i class="o"></i></span>Dots show priority from 1 to 5; orange means must-know today.</p>
+    <ol class="stories" id="topList"></ol>
+  </section>
+
+  <section id="themesSec" hidden>
+    <h2>Patterns across newsletters</h2>
+    <ul class="themes" id="themesList"></ul>
+  </section>
+
+  <section id="topicSec" hidden>
+    <h2>Everything else, by topic</h2>
+    <p class="sec-note">Tap a topic to see its stories.</p>
+    <div id="topicList"></div>
+  </section>
+
+  <section id="allSec" hidden>
+    <h2>Everything that arrived <span class="n" id="allN"></span></h2>
+    <ul class="all" id="allList"></ul>
+  </section>
+
+  <details class="settings" id="settings" hidden>
+    <summary>Settings</summary>
+    <form id="setForm">
+      <div class="field">
+        <label for="setLabel">Gmail label to read</label>
+        <input id="setLabel" type="text" autocomplete="off">
+        <small>Anything you file under this label is included automatically, including newsletters you sign up for later.</small>
+      </div>
+      <div class="field">
+        <label for="setHours">Look back</label>
+        <select id="setHours">
+          <option value="auto">Automatic: everything since the previous edition</option>
+          <option value="24">Always 24 hours</option>
+          <option value="48">Always 48 hours</option>
+          <option value="72">Always 72 hours</option>
+        </select>
+        <small>Each edition covers what arrived since the one before it, so a Monday morning picks up the weekend and a missed edition is never lost.</small>
+      </div>
+      <div class="field">
+        <label for="setAm">Morning and evening edition times</label>
+        <div style="display:flex;gap:.6rem"><input id="setAm" type="time" aria-label="Morning edition time"><input id="setPm" type="time" aria-label="Evening edition time"></div>
+        <small>Match these to your scheduled tasks. If an edition is more than 30 minutes late when you open the page, the page builds it.</small>
+      </div>
+      <div class="field">
+        <label for="setProfile">What matters to me</label>
+        <textarea id="setProfile"></textarea>
+        <small>Claude ranks stories against this. The More like this and Less like this buttons add lines at the end, which you can edit or delete here. Partisan politics is always left out unless it bears on these interests.</small>
+      </div>
+      <button class="btn" type="submit">Save settings</button><span class="saved" id="savedNote"></span>
+    </form>
+    <p style="margin-top:1.5rem"><button class="btn" id="previewBtn" type="button">Preview the shared edition</button></p>
+    <p class="sec-note">Anyone you share this page with sees the shared edition: no email links, no “Needs you” list, no list of everything that arrived, and none of your settings. Links tied to your subscriptions are replaced with the publication’s website.</p>
+  </details>
+  <p class="foot" id="foot"></p>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  var GENERIC_PROFILE = 'A busy professional who follows cybersecurity, AI and technology, and business and markets news. ' +
+    'Wants the most consequential developments first and no partisan politics.';
+  var DEFAULTS = { label: 'Newsletters', hours: 'auto', profile: GENERIC_PROFILE, amTime: '06:30', pmTime: '16:30' };
+  var POLITICS_RULE =
+    'Leave out partisan politics: elections, campaigns, polls, partisan conflict, and politicians’ statements or feuds. ' +
+    'Keep policy only when it directly affects cybersecurity, technology or AI, business, markets, deals or the economy ' +
+    '(for example cyber policy and cyber appointments, tech or AI regulation and enforcement, tariffs, rates or sanctions that move markets), ' +
+    'and describe it neutrally without partisan framing.';
+  var MODEL_EXTRACT = { modelTier: 'quick', model: 'claude-haiku-5-5' };
+  var MODEL_DEEP = { modelTier: 'complex', model: 'claude-opus-5-5' };
+  var CATS = {
+    cyber: 'Cybersecurity', ai_tech: 'AI and technology', business: 'Business, deals and markets',
+    policy_world: 'Policy and world', local: 'Local and weather', science_health: 'Science and health',
+    lifestyle: 'Culture and lifestyle', other: 'Other'
+  };
+  var CAT_KEYS = Object.keys(CATS);
+  var KINDS = ['content', 'onboarding', 'promo', 'admin'];
+  var KEEP_DAYS = 14;
+  var ONBOARD_RE = /^(welcome to|welcome!|verify your|please verify|confirm your|please confirm|thank you for subscribing|thanks for subscribing|you[’']ve subscribed|you[’']re subscribed|you[’']re in\b|complete your sign ?up)/i;
+  var REDUCE = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var S = { db: null, user: null, mcp: null, sample: null, uid: null, owner: false, signedIn: false,
+    settings: Object.assign({}, DEFAULTS), keys: [], slotIds: {}, view: null, ownerBrief: null, preview: false,
+    building: false, lookup: {} };
+
+  /* ---------- helpers ---------- */
+  function $(s) { return document.querySelector(s); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function str(v, max) { if (v == null) return ''; var s = String(v).replace(/\s+/g, ' ').trim(); return s.length > max ? s.slice(0, max - 1) + '…' : s; }
+  function strP(v) { return String(v || '').replace(/\r/g, '').replace(/[ \t]+/g, ' ').replace(/ *\n */g, '\n').replace(/\n{3,}/g, '\n\n').trim().slice(0, 4000); }
+  var TUNE_NOTE = 'Lines in the reader description starting “More like this:” or “Less like this:” are the reader’s own feedback: rate and rank stories of those kinds higher or lower accordingly.\n';
+  var TUNE_RE = { more: /^More like this: (.*)$/m, less: /^Less like this: (.*)$/m };
+  var TUNE_MAX = 15;
+  function getTune(p, dir) { var m = TUNE_RE[dir].exec(p || ''); return m ? m[1].replace(/\.\s*$/, '').split(/;\s*/).map(function (x) { return x.trim(); }).filter(Boolean) : []; }
+  function setTune(p, dir, list) {
+    var line = list.length ? (dir === 'more' ? 'More like this: ' : 'Less like this: ') + list.join('; ') + '.' : '';
+    if (TUNE_RE[dir].test(p)) p = p.replace(TUNE_RE[dir], line);
+    else if (line) p = String(p || '').replace(/\s+$/, '') + '\n' + line;
+    return strP(p.replace(/\n{2,}(?=(More|Less) like this:)/g, '\n'));
+  }
+  function clampInt(v, lo, hi, d) { var n = Math.round(Number(v)); return isFinite(n) ? Math.min(hi, Math.max(lo, n)) : d; }
+  function oneOf(v, list, d) { v = String(v || '').toLowerCase().trim(); return list.indexOf(v) >= 0 ? v : d; }
+  function safeUrl(u) { if (typeof u !== 'string') return ''; u = u.trim(); return /^https?:\/\//i.test(u) ? u : ''; }
+  function host(u) { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return 'link'; } }
+  function originOf(u) { u = safeUrl(u); if (!u) return ''; try { var x = new URL(u); return x.protocol === 'https:' ? x.origin + '/' : ''; } catch (e) { return ''; } }
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function dateKey(d) { d = d || new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function keyDate(key) { var p = key.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function fmtTime(ms) { return new Date(ms).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); }
+  function fmtDay(key) { return keyDate(key).toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' }); }
+  function fmtWhen(ms, ref) {
+    if (dateKey(new Date(ms)) === dateKey(new Date(ref || Date.now()))) return fmtTime(ms);
+    return new Date(ms).toLocaleDateString([], { weekday: 'short' }) + ' ' + fmtTime(ms);
+  }
+  function codeOf(e) { return (e && e.code) ? String(e.code) : 'upstream_error'; }
+  function listJoin(a) { if (a.length < 2) return a.join(''); if (a.length === 2) return a[0] + ' and ' + a[1]; return a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
+  function bytes(o) { return new TextEncoder().encode(JSON.stringify(o)).length; }
+  function plural(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
+  function use(name) {
+    if (window.claude && typeof window.claude.use === 'function') return window.claude.use(name).catch(function () { return null; });
+    return Promise.resolve(null);
+  }
+  async function pool(items, n, fn) {
+    var out = new Array(items.length), i = 0, workers = [];
+    for (var w = 0; w < Math.min(n, items.length); w++) {
+      workers.push((async function () { while (i < items.length) { var k = i++; out[k] = await fn(items[k], k); } })());
+    }
+    await Promise.all(workers);
+    return out;
+  }
+  function userCol() { return (S.db && S.uid) ? S.db.collection('data/users/' + S.uid) : null; }
+  function openLink(text, url) { var a = el('a', null, text); a.href = url; a.target = '_blank'; a.rel = 'noopener'; return a; }
+
+  /* Links that carry a subscriber id or tracking redirect are never shared. */
+  function shareUrl(u) {
+    u = safeUrl(u); if (!u) return '';
+    var x; try { x = new URL(u); } catch (e) { return ''; }
+    if (x.protocol !== 'https:') return '';
+    var h = x.hostname.toLowerCase();
+    if (/^(click|clicks|link|links|lnk|email|e|t|trk|track|tracking|go|r|nl|mail|em|email-links|url\d*|ablink|sli|elink|ct)\./.test(h)) return '';
+    if (/(list-manage\.com|mailchi\.mp|sendgrid\.net|mailgun\.org|hubspotlinks\.com|hs-sites|cmail\d*\.com|createsend\d*\.com|exct\.net|rs6\.net|sailthru\.com|mandrillapp\.com|campaign-archive\.com|beehiiv\.com|convertkit|ck\.page|kit-mail|customeriomail|cio\d|awstrack\.me|mkt\d+\.com|bnc\.lt|app\.link|substackcdn\.com)$/.test(h) || /mail\.beehiiv|link\.mail/.test(h)) return '';
+    if (/\/(redirect|r|track|tracking|click|clicks|ls\/click|wf\/click|cl0|c|e|t|l|u|mc|f|lt\.php)\//i.test(x.pathname + '/')) {
+      if (/\/(redirect|r|track|tracking|click|clicks|ls|wf|cl0|lt\.php)\b/i.test(x.pathname)) return '';
+    }
+    if (x.pathname.split('/').some(function (seg) { return seg.length >= 32 && /^[A-Za-z0-9_\-=%.]+$/.test(seg) && /\d/.test(seg); })) return '';
+    var keep = [];
+    x.searchParams.forEach(function (v, k) { if (!/^(utm_|ref$|ref_src$|source$|smid$|sref$|cmpid$|mod$)/i.test(k)) keep.push(k); });
+    if (keep.length) return '';
+    x.search = ''; x.hash = '';
+    return x.toString();
+  }
+
+  function errorCopy(code) {
+    switch (code) {
+      case 'needs_reauth': return 'Gmail needs to be reconnected. Reconnect it in claude.ai Settings, then Connectors, and refresh.';
+      case 'server_not_connected': return 'Add the Gmail connector in claude.ai Settings, then Connectors, and refresh.';
+      case 'selection_required': return 'You have more than one Gmail connection. Pick one when Claude asks, then refresh.';
+      case 'not_in_manifest': case 'approval_required': case 'consent_required':
+        return 'This page needs your permission to read Gmail. Refresh and choose Allow.';
+      case 'not_granted': return 'This page needs your permission to use Claude for summaries. Refresh and choose Allow.';
+      case 'sampling_disabled': return 'Claude summaries aren’t available on this account.';
+      case 'rate_limited': return 'Claude is busy or you’ve reached a usage limit. Try again in a few minutes.';
+      case 'session_expired': return 'Your Claude session expired. Sign in again and refresh.';
+      case 'blocked_by_policy': return 'Your organization’s policy blocks Gmail access from this page.';
+      case 'server_unavailable': return 'Gmail didn’t answer in time. Try Refresh in a minute.';
+      default: return 'Something went wrong (' + code + '). Try again.';
+    }
+  }
+
+  /* ---------- Gmail ---------- */
+  function parsePayload(r) {
+    var p = r && r.payload;
+    if (typeof p === 'string') {
+      try { p = JSON.parse(p); } catch (e) {
+        var a = p.indexOf('{'), b = p.lastIndexOf('}');
+        if (a >= 0 && b > a) { try { p = JSON.parse(p.slice(a, b + 1)); } catch (e2) { p = null; } } else p = null;
+      }
+    }
+    return (p && typeof p === 'object') ? p : {};
+  }
+  async function gmail(tool, input, cache) {
+    return parsePayload(await S.mcp.callTool('Gmail', tool, input, { cache: cache || false }));
+  }
+  function quoteLabel(l) { l = String(l || '').replace(/"/g, '').trim(); return /[^A-Za-z0-9_\-\/]/.test(l) ? '"' + l + '"' : l; }
+  async function searchAll(query) {
+    var out = [], token = null, pages = 0;
+    do {
+      var input = { query: query, pageSize: 50, view: 'THREAD_VIEW_MINIMAL' };
+      if (token) input.pageToken = token;
+      var p = await gmail('search_threads', input);
+      out = out.concat(Array.isArray(p.threads) ? p.threads : []);
+      token = p.nextPageToken || null;
+      pages++;
+    } while (token && pages < 10);
+    return { threads: out, capped: !token && out.length > 0 && out.length % 50 === 0 };
+  }
+  async function listThreads(label, days) {
+    var base = 'label:' + quoteLabel(label) + ' newer_than:' + days + 'd';
+    var r = await searchAll(base);
+    if (r.capped) {
+      var a = await searchAll(base + ' is:unread'), b = await searchAll(base + ' -is:unread');
+      r.threads = r.threads.concat(a.threads, b.threads);
+    }
+    var seen = {}, out = [];
+    r.threads.forEach(function (t) { if (t && t.id && !seen[t.id]) { seen[t.id] = 1; out.push(t); } });
+    return out;
+  }
+  async function openThread(threadId, cached) {
+    var p = await gmail('get_thread', { threadId: threadId, messageFormat: 'PLAIN_TEXT' },
+      cached ? { staleTime: 3600000, gcTime: 3600000 } : false);
+    var msgs = Array.isArray(p.messages) ? p.messages : [];
+    msgs.forEach(function (m) { m.threadId = m.threadId || p.id || threadId; m.viewUrl = m.viewUrl || p.viewUrl; });
+    return msgs;
+  }
+  function cleanBody(text) {
+    var links = [];
+    var t = String(text || '').replace(/[\u034F\u200B-\u200F\u2060\uFEFF\u00AD\u2007]/g, '');
+    t = t.replace(/\s?\[(https?:\/\/[^\]\s]+)\]/g, function (m, u) { links.push(u); return ' ⟦' + links.length + '⟧'; });
+    t = t.replace(/^[ \t]*https?:\/\/\S+[ \t]*$/gm, '');
+    t = t.replace(/https?:\/\/\S{50,}/g, '[link]');
+    t = t.replace(/&#39;/g, '’').replace(/&amp;/g, '&').replace(/&quot;/g, '"');
+    t = t.replace(/[ \t]+/g, ' ').replace(/\n[ \t]+/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+    return { text: t.slice(0, 18000), links: links };
+  }
+  function toIssue(m, t) {
+    var names = Array.isArray(m.addressDisplayNames) ? m.addressDisplayNames : [], dn = '';
+    for (var i = 0; i < names.length; i++) if (names[i] && names[i].emailAddress === m.sender && names[i].displayName) { dn = names[i].displayName; break; }
+    var c = cleanBody(m.plaintextBody || m.snippet || '');
+    return {
+      key: 'm' + m.id, msgId: String(m.id), threadId: String(m.threadId || m.id), sender: str(m.sender, 120),
+      displayName: str(dn || m.sender || 'Unknown sender', 80), subject: str(m.subject || '(no subject)', 200),
+      date: t, gmailUrl: safeUrl(m.viewUrl), webUrl: '', site: '', text: c.text, links: c.links,
+      kind: 'content', category: 'other', newsletter: '', action: '', items: []
+    };
+  }
+
+  /* ---------- Claude: extraction ---------- */
+  function extractPrompt(batch) {
+    return 'You turn email newsletters into structured notes for a personal morning brief.\n\n' +
+      'Reader: ' + S.settings.profile + '\n' + TUNE_NOTE +
+      'Today: ' + new Date().toDateString() + '\n\n' +
+      'For each issue below return one object. Reply with only a JSON array, one object per issue, in the same order, shaped like:\n' +
+      '[{"key":"m123","newsletter":"Risky Bulletin","site":"https://risky.biz","web_version":3,"kind":"content","category":"cyber","action":"","items":[{"headline":"…","summary":"…","importance":4,"relevance":"…","category":"cyber","political":false,"links":[12]}]}]\n\n' +
+      'Field rules:\n' +
+      '- key: copy exactly from the ISSUE header.\n' +
+      '- newsletter: the publication or newsletter name a reader would recognise (for example "Axios Pro Rata" or "DealBook"), not an email address.\n' +
+      '- site: the publication’s public homepage, such as "https://www.axios.com", or "" if unsure.\n' +
+      '- web_version: the ⟦n⟧ number of the issue’s “view in browser” or “read online” link, or 0 if there is none.\n' +
+      '- kind: "content" for a normal issue; "onboarding" for welcome, confirm or verify emails; "promo" for pure marketing; "admin" for account or billing notices.\n' +
+      '- category (for the issue and for each item): one of cyber, ai_tech, business, policy_world, local, science_health, lifestyle, other. business covers companies, deals, private equity, markets and the economy. local covers the reader’s own region, weather and city news.\n' +
+      '- action: if the email asks the reader to do something (verify an address, confirm a subscription, renew), say what in under 12 words; otherwise "".\n' +
+      '- items: the distinct news items or arguments in the issue, most important first, at most 8. Skip sponsor sections, ads, podcast plugs, housekeeping and sign-offs. Onboarding and promo emails get [].\n' +
+      '  - headline: at most 12 words, in your own words.\n' +
+      '  - summary: 1 to 2 sentences with the concrete facts: who, what, numbers, versions, dates. Only facts stated in the issue.\n' +
+      '  - importance: 5 = the reader would be caught out not knowing it today (for example an actively exploited flaw in widely used software, a market-moving deal, a major policy decision); 4 = significant; 3 = useful context; 2 = minor; 1 = trivia.\n' +
+      '  - relevance: under 20 words on why this particular reader would care, or "".\n' +
+      '  - political: true when the item is mainly about elections, campaigns, polls, partisan conflict, or politicians’ statements or feuds and does not directly affect cybersecurity, technology or AI, business, markets, deals or the economy. Policy that does affect those (cyber policy and appointments, tech or AI regulation, tariffs, rates, sanctions) is false. Write such policy items neutrally.\n' +
+      '  - links: the ⟦n⟧ numbers in the text that point to the underlying story or primary source, at most 3. Never cite unsubscribe, view-in-browser, sponsor or social-media links.\n\n' +
+      'ISSUES\n' + batch.map(function (i) {
+        return '=== ISSUE ' + i.key + ' ===\nFrom: ' + i.displayName + ' <' + i.sender + '>\nSubject: ' + i.subject +
+          '\nReceived: ' + new Date(i.date).toISOString() + '\n\n' + i.text;
+      }).join('\n\n');
+  }
+  function makeBatches(list) {
+    var out = [], cur = [], size = 0;
+    list.forEach(function (i) {
+      var n = i.text.length + 400;
+      if (cur.length && (size + n > 40000 || cur.length >= 4)) { out.push(cur); cur = []; size = 0; }
+      cur.push(i); size += n;
+    });
+    if (cur.length) out.push(cur);
+    return out;
+  }
+  function linkNum(v) { var n = Number(String(v).replace(/\D/g, '')); return isFinite(n) && n > 0 ? n : 0; }
+  async function extractBatch(batch) {
+    var out = await S.sample.json(extractPrompt(batch), MODEL_EXTRACT);
+    var arr = Array.isArray(out) ? out : (out && Array.isArray(out.issues) ? out.issues : []);
+    batch.forEach(function (is) {
+      var r = null;
+      for (var k = 0; k < arr.length; k++) if (arr[k] && String(arr[k].key) === is.key) { r = arr[k]; break; }
+      if (!r) { is.failed = true; is.error = 'missing'; is.newsletter = is.displayName; return; }
+      is.kind = oneOf(r.kind, KINDS, 'content');
+      is.newsletter = str(r.newsletter, 60) || is.displayName;
+      is.category = oneOf(r.category, CAT_KEYS, 'other');
+      is.action = str(r.action, 120);
+      is.site = originOf(r.site);
+      is.webUrl = safeUrl(is.links[linkNum(r.web_version) - 1] || '');
+      is.items = (Array.isArray(r.items) ? r.items : []).slice(0, 8).map(function (x) {
+        x = x || {};
+        return {
+          headline: str(x.headline, 140), summary: str(x.summary, 600),
+          importance: clampInt(x.importance, 1, 5, 2), relevance: str(x.relevance, 200),
+          category: oneOf(x.category, CAT_KEYS, is.category),
+          political: x.political === true || x.political === 'true',
+          links: (Array.isArray(x.links) ? x.links : []).map(function (n) { return safeUrl(is.links[linkNum(n) - 1]); })
+            .filter(Boolean).filter(function (u, i, a) { return a.indexOf(u) === i; }).slice(0, 3)
+        };
+      }).filter(function (x) { return x.headline; });
+    });
+  }
+
+  /* ---------- Claude: synthesis ---------- */
+  function synthPrompt(issues, hours) {
+    var lines = [];
+    issues.forEach(function (is) {
+      if (is.kind !== 'content') return;
+      (is.items || []).forEach(function (it) {
+        if (it.political) return;
+        lines.push(it.id + ' | ' + it.category + ' | ' + it.importance + ' | ' + is.newsletter + ' | ' + it.headline + ' — ' + it.summary);
+      });
+    });
+    return {
+      count: lines.length,
+      text:
+        'You are the editor of a personal morning brief that must be readable in five minutes on a phone.\n\n' +
+        'Reader: ' + S.settings.profile + '\n' + TUNE_NOTE +
+        'Today: ' + new Date().toDateString() + '. These are notes from newsletters received in the last ' + hours + ' hours.\n' +
+        'Each line: item id | category | importance 1–5 | newsletter | headline — summary.\n\n' +
+        'Reply with only one JSON object:\n' +
+        '{"lede":[{"text":"…","story":0,"item":""}],"top":[{"title":"…","summary":"…","why":"…","importance":5,"items":["i3","i17"],"background":"","disagreement":""}],' +
+        '"sections":[{"category":"cyber","takeaway":"…","items":["i4","i9"]}],"themes":["…"]}\n\n' +
+        'Rules:\n' +
+        '- ' + POLITICS_RULE + ' This applies everywhere in the brief, the lede included.\n' +
+        '- top: 5 to 8 stories, most important to this reader first, then by how many newsletters covered it. When several newsletters cover the same development, merge them into one story and list every matching item id. summary: 2 to 3 sentences merging what all sources say, with concrete facts. why: one sentence on why it matters to someone with these interests; never mention the reader’s personal details such as location or employer. background: 1 to 2 sentences of context from general knowledge, or "" if unsure; it must not contradict the notes. disagreement: where sources differ or a claim is unconfirmed, else "".\n' +
+        '- lede: 3 to 5 bullets, each one short specific sentence, all of equal weight, most important first. story: the 0-based index of the top story the bullet summarises, or -1 if none; when story is -1, item is the single best item id for it, else "".\n' +
+        '- sections: one per category that has items left, using the category keys cyber, ai_tech, business, policy_world, local, science_health, lifestyle, other, in that order. takeaway: one sentence on the category today. items: the remaining item ids, most important first. Leave out items already in top and importance-1 trivia; for near-duplicates list only the best one.\n' +
+        '- themes: 0 to 3 sentences on patterns that show up across several newsletters.\n' +
+        '- Use only facts in the notes. Plain sentences, no markdown.\n\n' +
+        'NOTES\n' + lines.join('\n')
+    };
+  }
+  function cleanSynth(s, idSet) {
+    s = s || {};
+    function ids(a) { return (Array.isArray(a) ? a : []).map(String).filter(function (x, i, arr) { return idSet[x] && arr.indexOf(x) === i; }); }
+    var top = (Array.isArray(s.top) ? s.top : []).map(function (t) {
+      t = t || {};
+      return { title: str(t.title, 160), summary: str(t.summary, 800), why: str(t.why, 300),
+        importance: clampInt(t.importance, 1, 5, 3), items: ids(t.items),
+        background: str(t.background, 400), disagreement: str(t.disagreement, 300) };
+    }).filter(function (t) { return t.title; }).slice(0, 10);
+    return {
+      lede: normLede(s.lede, top.length, idSet),
+      top: top,
+      sections: (Array.isArray(s.sections) ? s.sections : []).map(function (x) {
+        x = x || {};
+        return { category: oneOf(x.category, CAT_KEYS, 'other'), takeaway: str(x.takeaway, 300), items: ids(x.items) };
+      }).filter(function (x) { return x.items.length; }),
+      themes: (Array.isArray(s.themes) ? s.themes : []).map(function (x) { return str(x, 300); }).filter(Boolean).slice(0, 3)
+    };
+  }
+  function normLede(arr, nTop, idSet) {
+    return (Array.isArray(arr) ? arr : []).map(function (l) {
+      if (typeof l === 'string') return { text: str(l, 400), story: -1, item: '' };
+      l = l || {};
+      var st = Math.round(Number(l.story));
+      return { text: str(l.text, 400), story: (isFinite(st) && st >= 0 && st < nTop) ? st : -1,
+        item: (idSet && idSet[String(l.item || '')]) ? String(l.item) : '' };
+    }).filter(function (l) { return l.text; }).slice(0, 6);
+  }
+  function fallbackSynth(issues) {
+    var all = [];
+    issues.forEach(function (is) { if (is.kind === 'content') (is.items || []).forEach(function (it) { if (!it.political) all.push({ it: it, is: is }); }); });
+    all.sort(function (a, b) { return b.it.importance - a.it.importance; });
+    var top = all.filter(function (x) { return x.it.importance >= 4; }).slice(0, 6), used = {}, byCat = {};
+    top.forEach(function (x) { used[x.it.id] = 1; });
+    all.forEach(function (x) { if (!used[x.it.id] && x.it.importance >= 2) (byCat[x.it.category] = byCat[x.it.category] || []).push(x.it.id); });
+    return {
+      lede: [],
+      top: top.map(function (x) { return { title: x.it.headline, summary: x.it.summary, why: x.it.relevance, importance: x.it.importance, items: [x.it.id], background: '', disagreement: '' }; }),
+      sections: CAT_KEYS.filter(function (c) { return byCat[c]; }).map(function (c) { return { category: c, takeaway: '', items: byCat[c] }; }),
+      themes: []
+    };
+  }
+
+  /* ---------- shared edition ---------- */
+  /* ---------- editions: two a day (am / pm) ---------- */
+  function slotOf(ms) { var d = new Date(ms); return dateKey(d) + '-' + (d.getHours() < 12 ? 'am' : 'pm'); }
+  function slotDate(slot) { return String(slot).slice(0, 10); }
+  function slotRun(slot) { return String(slot).slice(11) === 'pm' ? 'pm' : 'am'; }
+  function runLabel(run) { return run === 'pm' ? 'Evening edition' : 'Morning edition'; }
+  function briefSlot(b) { return b ? (b.slot || (String(b.key).slice(0, 10) + '-' + (b.run === 'pm' ? 'pm' : 'am'))) : ''; }
+  function idToSlot(id) {
+    var m = /^brief-(\d{4}-\d{2}-\d{2})(?:-(am|pm))?$/.exec(id);
+    return m ? m[1] + '-' + (m[2] || 'am') : '';
+  }
+  function hhmm(s, d) { var m = /^(\d{1,2}):(\d{2})$/.exec(String(s || '')); return m ? { h: +m[1], m: +m[2] } : d; }
+
+  function makeShared(b) {
+    var issues = (b.issues || []).filter(function (i) { return i.kind === 'content' && !i.failed; }).map(function (i) {
+      return {
+        key: i.key, newsletter: i.newsletter || i.displayName, date: i.date, category: i.category,
+        site: originOf(i.site), webUrl: shareUrl(i.webUrl),
+        items: (i.items || []).filter(function (it) { return !it.political; }).map(function (it) {
+          return { id: it.id, headline: it.headline, summary: it.summary, importance: it.importance, category: it.category,
+            links: (it.links || []).map(shareUrl).filter(Boolean) };
+        })
+      };
+    });
+    var syn = JSON.parse(JSON.stringify(b.synth || {}));
+    var slot = briefSlot(b);
+    return { v: 3, edition: 'shared', key: slotDate(slot), run: slotRun(slot), slot: slot, builtAt: b.builtAt, builtBy: b.builtBy || 'page',
+      windowStart: b.windowStart, windowEnd: b.windowEnd, hours: b.hours, issues: issues, synth: syn };
+  }
+  async function ensureShared(b) {
+    if (!S.owner || !S.db || !b) return;
+    try {
+      var slot = briefSlot(b), id = S.slotIds[slot] || ('brief-' + slot);
+      var ref = S.db.doc('shared/' + id);
+      var snap = await ref.get();
+      var cur = snap.exists ? snap.data() : null;
+      if (!cur || !(Number(cur.builtAt) >= Number(b.builtAt))) await ref.set(fitSize(makeShared(b)));
+    } catch (e) { /* shared edition is best effort */ }
+  }
+
+  /* ---------- storage ---------- */
+  async function loadSettings() {
+    var col = userCol(); if (!col) return;
+    try {
+      var snap = await col.doc('settings').get();
+      if (snap.exists) {
+        var d = snap.data() || {};
+        S.settings = {
+          label: str(d.label, 100) || DEFAULTS.label,
+          hours: d.hours === 'auto' || d.hours == null ? 'auto' : clampInt(d.hours, 12, 168, 24),
+          profile: strP(d.profile) || DEFAULTS.profile,
+          amTime: hhmm(d.amTime, null) ? d.amTime : DEFAULTS.amTime,
+          pmTime: hhmm(d.pmTime, null) ? d.pmTime : DEFAULTS.pmTime
+        };
+      }
+    } catch (e) { /* keep defaults */ }
+  }
+  async function loadKeys() {
+    var ids = [];
+    try {
+      if (S.owner && userCol()) ids = (await userCol().get()).docs.map(function (d) { return d.id; });
+      else if (S.db) ids = (await S.db.collection('shared').get()).docs.map(function (d) { return d.id; });
+    } catch (e) { ids = []; }
+    S.slotIds = {};
+    ids.sort().forEach(function (id) {
+      var slot = idToSlot(id); if (!slot) return;
+      /* a new-style id (with -am/-pm) wins over an older one for the same slot */
+      if (!S.slotIds[slot] || /-(am|pm)$/.test(id)) S.slotIds[slot] = id;
+    });
+    S.keys = Object.keys(S.slotIds).sort().reverse();
+  }
+  async function loadDoc(slot, shared) {
+    try {
+      var id = S.slotIds[slot] || ('brief-' + slot);
+      var ref = shared ? S.db.doc('shared/' + id) : userCol().doc(id);
+      var snap = await ref.get();
+      return snap.exists ? snap.data() : null;
+    } catch (e) { return null; }
+  }
+  function fitSize(b) {
+    if (bytes(b) < 240000) return b;
+    (b.issues || []).forEach(function (i) { (i.items || []).forEach(function (it) { if (it.importance <= 2) { it.relevance = ''; it.links = []; } }); });
+    if (bytes(b) < 240000) return b;
+    (b.issues || []).forEach(function (i) { i.items = (i.items || []).filter(function (it) { return it.importance >= 3; }); });
+    return b;
+  }
+  function cutoffDate() { var d = new Date(); d.setDate(d.getDate() - (KEEP_DAYS - 1)); return dateKey(d); }
+  async function saveBrief(b) {
+    var col = userCol(); if (!col) return false;
+    var slot = briefSlot(b), id = 'brief-' + slot, legacy = S.slotIds[slot];
+    try {
+      await col.doc(id).set(fitSize(JSON.parse(JSON.stringify(b))));
+      if (legacy && legacy !== id) {
+        try { await col.doc(legacy).delete(); } catch (e) { /* ignore */ }
+        try { await S.db.doc('shared/' + legacy).delete(); } catch (e) { /* ignore */ }
+      }
+      S.slotIds[slot] = id;
+      await ensureShared(b);
+      var cut = cutoffDate();
+      Object.keys(S.slotIds).forEach(function (s) {
+        if (slotDate(s) >= cut) return;
+        var oid = S.slotIds[s];
+        col.doc(oid).delete().catch(function () {});
+        S.db.doc('shared/' + oid).delete().catch(function () {});
+        delete S.slotIds[s];
+      });
+      S.keys = Object.keys(S.slotIds).sort().reverse();
+      return true;
+    } catch (e) { return false; }
+  }
+
+  /* ---------- window ---------- */
+  /* Automatic: everything since the previous edition (any day, at most 7 days back).
+     With no previous edition: 72 hours for a Monday morning, otherwise 24 hours. */
+  function ruleHours(d) { return (d.getDay() === 1 && d.getHours() < 12) ? 72 : 24; }
+  async function computeWindow(now, slot) {
+    var auto = S.settings.hours === 'auto';
+    var start = now - (auto ? ruleHours(new Date(now)) : (Number(S.settings.hours) || 24)) * 3600000;
+    var prevSlot = S.keys.filter(function (k) { return k < slot; })[0];
+    if (prevSlot) {
+      var prev = await loadDoc(prevSlot, false);
+      var end = prev && Number(prev.windowEnd);
+      if (end && (auto || end < start)) start = Math.max(end, now - 7 * 86400000);
+    }
+    if (S.ownerBrief && briefSlot(S.ownerBrief) === slot && Number(S.ownerBrief.windowStart) < start) start = Number(S.ownerBrief.windowStart);
+    return { start: start, hours: Math.max(1, Math.round((now - start) / 3600000)) };
+  }
+
+  /* ---------- build (owner only) ---------- */
+  function progress(text, frac) {
+    $('#progress').hidden = false;
+    $('#progText').textContent = text;
+    $('#progBar').style.width = Math.round(Math.max(0, Math.min(1, frac)) * 100) + '%';
+  }
+  function setBusy(b) {
+    S.building = b;
+    var rb = $('#refreshBtn');
+    rb.disabled = b || !(S.mcp && S.sample);
+    rb.textContent = b ? 'Working…' : (S.view && briefSlot(S.view) === slotOf(Date.now()) ? 'Refresh' : 'Build the ' + runLabel(slotRun(slotOf(Date.now()))).toLowerCase() + ' now');
+    updateArrows();
+  }
+  function stripTransient(i) { var o = Object.assign({}, i); delete o.text; delete o.links; return o; }
+
+  async function build() {
+    if (S.building || !S.owner || !S.mcp || !S.sample) return;
+    setBusy(true); hideNotice(); S.preview = false;
+    var now = Date.now(), slot = slotOf(now);
+    if (!S.ownerBrief || briefSlot(S.ownerBrief) !== slot) S.ownerBrief = S.slotIds[slot] ? await loadDoc(slot, false) : null;
+    var w = await computeWindow(now, slot), start = w.start;
+    var known = {};
+    if (S.ownerBrief && briefSlot(S.ownerBrief) === slot && Number(S.ownerBrief.v) >= 2) (S.ownerBrief.issues || []).forEach(function (i) { if (!i.failed && i.msgId) known[i.msgId] = i; });
+    if (!S.view || briefSlot(S.view) !== slot) { setDayText(slot); setLede([{ text: 'Reading your newsletters…' }], true); }
+    try {
+      progress('Looking for newsletters labeled “' + S.settings.label + '”', 0.02);
+      var threads = await listThreads(S.settings.label, Math.max(1, Math.ceil((now - start) / 86400000)));
+      var openFails = 0, opened = 0;
+      progress('Found ' + plural(threads.length, 'conversation') + '. Opening them…', 0.06);
+      var msgLists = await pool(threads, 4, async function (t) {
+        try { return await openThread(t.id, false); }
+        catch (e) { openFails++; if (['needs_reauth', 'server_not_connected', 'not_in_manifest', 'approval_required', 'selection_required', 'blocked_by_policy'].indexOf(codeOf(e)) >= 0) throw e; return []; }
+        finally { opened++; progress('Opening newsletters (' + opened + ' of ' + threads.length + ')', 0.06 + 0.24 * opened / Math.max(1, threads.length)); }
+      });
+      var seen = {}, issues = [];
+      msgLists.forEach(function (ms) {
+        (ms || []).forEach(function (m) {
+          if (!m || !m.id || seen[m.id]) return;
+          seen[m.id] = 1;
+          var t = Number(m.internalDate) || Date.parse(m.date) || 0;
+          if (t && (t < start || t > now)) return;
+          var labels = m.labelIds || [];
+          if (labels.indexOf('DRAFT') >= 0 || labels.indexOf('SENT') >= 0) return;
+          issues.push(toIssue(m, t || now));
+        });
+      });
+      issues.sort(function (a, b) { return b.date - a.date; });
+
+      var todo = [];
+      issues.forEach(function (is) {
+        var k = known[is.msgId];
+        if (k) {
+          ['kind', 'category', 'newsletter', 'action', 'site', 'webUrl'].forEach(function (f) { if (k[f] != null) is[f] = k[f]; });
+          is.items = (k.items || []).map(function (it) { return Object.assign({}, it); });
+        } else if (ONBOARD_RE.test(is.subject)) {
+          is.kind = 'onboarding'; is.newsletter = is.displayName; is.items = [];
+          is.action = /verify|confirm|complete your sign/i.test(is.subject) ? 'Confirm this subscription' : '';
+        } else todo.push(is);
+      });
+
+      var batches = makeBatches(todo), done = 0, lastErr = null;
+      if (batches.length) progress('Summarizing ' + plural(todo.length, 'new issue') + '…', 0.32);
+      await pool(batches, 2, async function (b) {
+        try { await extractBatch(b); }
+        catch (e) { lastErr = codeOf(e); b.forEach(function (i) { i.failed = true; i.error = codeOf(e); i.newsletter = i.newsletter || i.displayName; }); }
+        done++;
+        progress('Summarizing issues (' + done + ' of ' + batches.length + ' batches)', 0.32 + 0.38 * done / batches.length);
+      });
+      if (lastErr && ['not_granted', 'sampling_disabled', 'session_expired'].indexOf(lastErr) >= 0) throw { code: lastErr };
+
+      var n = 0, idSet = {};
+      issues.forEach(function (i) { (i.items || []).forEach(function (it) { it.id = 'i' + (++n); if (!it.political && i.kind === 'content') idSet[it.id] = 1; }); });
+
+      var synth = null, synthError = '', sp = synthPrompt(issues, w.hours);
+      if (sp.count) {
+        progress('Ranking what matters most with Opus (the longest step)…', 0.74);
+        try { synth = cleanSynth(await S.sample.json(sp.text, MODEL_DEEP), idSet); }
+        catch (e) { synthError = codeOf(e); }
+        if (synth && !synth.top.length) { synth = null; synthError = synthError || 'empty'; }
+      }
+      progress('Saving', 0.97);
+      var brief = {
+        v: 3, key: slotDate(slot), run: slotRun(slot), slot: slot, builtAt: Date.now(), builtBy: 'page',
+        windowStart: start, windowEnd: now, hours: w.hours,
+        label: S.settings.label, openFails: openFails, issues: issues.map(stripTransient),
+        synth: synth || fallbackSynth(issues), synthError: synthError
+      };
+      S.ownerBrief = brief;
+      var saved = await saveBrief(brief);
+      show(brief, saved);
+    } catch (e) {
+      showNotice([errorCopy(codeOf(e))]);
+      if (!S.view) setLede([{ text: 'Your brief couldn’t be built yet.' }], true);
+    } finally {
+      $('#progress').hidden = true;
+      setBusy(false);
+    }
+  }
+
+  /* ---------- edition navigation ---------- */
+  function navKeys() { return S.keys.slice().sort().reverse().slice(0, KEEP_DAYS * 2); }
+  function setDayText(slot) {
+    $('#dayText').textContent = fmtDay(slotDate(slot));
+    $('#runText').textContent = runLabel(slotRun(slot));
+  }
+  function curSlot() { return S.view ? briefSlot(S.view) : ''; }
+  function updateArrows() {
+    var ks = navKeys(), i = ks.indexOf(curSlot());
+    $('#prevDay').disabled = S.building || i < 0 || i >= ks.length - 1;
+    $('#nextDay').disabled = S.building || i <= 0;
+    $('#dayBtn').disabled = S.building || ks.length < 2;
+  }
+  async function goTo(slot) {
+    if (S.building) return;
+    closeMenu();
+    var d = await loadDoc(slot, !S.owner);
+    if (d) { if (S.owner) S.ownerBrief = d; show(d); }
+    window.scrollTo(0, 0);
+  }
+  function step(dir) {
+    var ks = navKeys(), i = ks.indexOf(curSlot());
+    var j = i + dir;
+    if (i >= 0 && j >= 0 && j < ks.length) goTo(ks[j]);
+  }
+  function closeMenu() { $('#dayMenu').hidden = true; $('#dayBtn').setAttribute('aria-expanded', 'false'); }
+  function toggleMenu() {
+    var m = $('#dayMenu');
+    if (!m.hidden) { closeMenu(); return; }
+    m.textContent = '';
+    var today = dateKey(), cur = curSlot();
+    navKeys().forEach(function (k) {
+      var b = el('button'); b.type = 'button';
+      b.append(el('span', null, fmtDay(slotDate(k)) + ', ' + (slotRun(k) === 'pm' ? 'evening' : 'morning')));
+      if (slotDate(k) === today) b.append(el('small', null, 'Today'));
+      if (k === cur) b.setAttribute('aria-current', 'true');
+      b.addEventListener('click', function () { goTo(k); });
+      m.append(b);
+    });
+    m.hidden = false;
+    $('#dayBtn').setAttribute('aria-expanded', 'true');
+    var first = m.querySelector('[aria-current="true"]') || m.querySelector('button');
+    if (first) first.focus();
+  }
+
+  /* ---------- render ---------- */
+  function setLede(lines, quiet, onMore) {
+    var ul = $('#lede'); ul.textContent = '';
+    ul.classList.toggle('quiet', !!quiet);
+    lines.forEach(function (l, i) {
+      var li = el('li', null, l.text);
+      if (onMore) { var m = onMore(l, i); if (m) li.append(m); }
+      ul.append(li);
+    });
+  }
+  function showNotice(lines) { var n = $('#notice'); n.textContent = ''; lines.forEach(function (l) { n.append(el('p', null, l)); }); n.hidden = false; }
+  function hideNotice() { $('#notice').hidden = true; }
+  function isShared() { return !!(S.view && S.view.edition === 'shared'); }
+  function buildLookup(b) {
+    S.lookup = {};
+    (b.issues || []).forEach(function (is) { (is.items || []).forEach(function (it) { S.lookup[it.id] = { it: it, is: is }; }); });
+  }
+  function pips(level, noteHost) {
+    var d = el('button', 'pips' + (level >= 5 ? ' p5' : '')); d.type = 'button';
+    d.setAttribute('aria-label', 'Priority ' + level + ' of 5');
+    d.title = 'Priority ' + level + ' of 5';
+    for (var i = 5; i >= 1; i--) d.append(el('span', 'pip' + (i <= level ? ' on' : '')));
+    d.addEventListener('click', function () {
+      var note = noteHost.querySelector('.pri-note');
+      if (note) { note.remove(); return; }
+      note = el('span', 'pri-note', 'Priority ' + level + ' of 5' + (level >= 5 ? ', must-know today' : ''));
+      noteHost.prepend(note);
+    });
+    return d;
+  }
+  /* Links for an item, respecting the edition. */
+  function itemLinks(x) {
+    var row = el('div', 'links'), seenHost = {}, shared = isShared(), any = false;
+    (x.it.links || []).forEach(function (u) {
+      u = safeUrl(u); if (!u) return;
+      var h = host(u); seenHost[h] = (seenHost[h] || 0) + 1;
+      row.append(openLink(seenHost[h] > 1 ? h + ' (' + seenHost[h] + ')' : h, u)); any = true;
+    });
+    if (safeUrl(x.is.webUrl)) { row.append(openLink('Read this issue online', x.is.webUrl)); any = true; }
+    if (!shared && safeUrl(x.is.gmailUrl)) { row.append(openLink('Open the email', x.is.gmailUrl)); any = true; }
+    if (!any && safeUrl(x.is.site)) row.append(openLink('Visit ' + (x.is.newsletter || host(x.is.site)), x.is.site));
+    return row;
+  }
+  function bestLink(x) {
+    if (!x) return '';
+    return safeUrl((x.it.links || [])[0]) || safeUrl(x.is.webUrl) || (!isShared() && safeUrl(x.is.gmailUrl)) || safeUrl(x.is.site) || '';
+  }
+  function renderRich(target, text) {
+    target.textContent = '';
+    var lines = String(text || '').replace(/\*\*|__|^#+\s*/gm, '').split('\n'), ul = null, para = [];
+    function flush() { if (para.length) { target.append(el('p', null, para.join(' '))); para = []; } }
+    lines.forEach(function (l) {
+      var t = l.trim();
+      if (/^[-•*]\s+/.test(t)) { flush(); if (!ul) { ul = el('ul'); target.append(ul); } ul.append(el('li', null, t.replace(/^[-•*]\s+/, ''))); }
+      else if (!t) { flush(); ul = null; }
+      else { ul = null; para.push(t); }
+    });
+    flush();
+  }
+
+  function show(b, saved) {
+    if (!b) return;
+    S.view = b;
+    buildLookup(b);
+    var shared = isShared(), today = dateKey();
+    setDayText(briefSlot(b));
+    if (b.builtAt) $('#runText').textContent = runLabel(slotRun(briefSlot(b))) + ' – built ' + fmtWhen(b.builtAt, b.windowEnd);
+    var sub = [];
+    if (shared && !S.owner) sub.push('A daily brief of cybersecurity, technology and business newsletters, summarized by Claude.');
+    if (shared && S.owner) sub.push('Previewing the shared edition. This is what people you share the page with see.');
+    $('#subLine').textContent = sub.join(' ');
+    $('#subLine').hidden = !sub.length;
+
+    var content = (b.issues || []).filter(function (i) { return !i.kind || i.kind === 'content'; });
+    var pubs = {};
+    content.forEach(function (i) { pubs[i.newsletter || i.displayName] = 1; });
+    var syn = b.synth || { lede: [], top: [], sections: [], themes: [] };
+    var top = syn.top || [];
+    var lede = normLede(syn.lede, top.length, null).map(function (l, i) {
+      var raw = (syn.lede || [])[i]; if (raw && typeof raw === 'object' && raw.item) l.item = String(raw.item); return l;
+    });
+
+    if (lede.length) {
+      setLede(lede, false, function (l) {
+        if (l.story >= 0 && top[l.story]) {
+          var btn = el('button', 'more', 'Read more'); btn.type = 'button';
+          btn.addEventListener('click', function () { openStory(l.story); });
+          return btn;
+        }
+        var u = bestLink(S.lookup[l.item]);
+        if (u) { var a = openLink('Read more', u); a.className = 'more'; return a; }
+        return null;
+      });
+    } else if (!content.length) setLede([{ text: 'Nothing new arrived since the previous edition.' }], true);
+    else setLede([{ text: 'Here’s what came in. Top stories are ordered by each newsletter’s own emphasis.' }], true);
+
+    var how = b.builtBy === 'scheduled' ? 'Prepared automatically at ' : 'Prepared at ';
+    $('#metaLine').textContent = plural(content.length, 'issue') + ' from ' + plural(Object.keys(pubs).length, 'newsletter') +
+      ' received between ' + fmtWhen(b.windowStart, b.windowEnd) + ' and ' + fmtTime(b.windowEnd) + '. ' + how + fmtWhen(b.builtAt, b.windowEnd) + '.';
+    var nowSlot = slotOf(Date.now()), vs = briefSlot(b);
+    $('#refreshBtn').hidden = !(S.owner && !shared && S.mcp && S.sample && (vs === nowSlot || (vs === S.keys[0] && vs < nowSlot)));
+    setBusy(S.building);
+
+    var notes = [];
+    if (!shared) {
+      if (b.synthError) notes.push('The ranking step didn’t finish (' + b.synthError + '), so stories are ordered by each newsletter’s own priority. Tap Refresh to try again.');
+      var failed = (b.issues || []).filter(function (i) { return i.failed; }).length;
+      if (failed) notes.push(plural(failed, 'issue') + ' couldn’t be summarized. ' + (failed === 1 ? 'It’s' : 'They’re') + ' listed under Everything that arrived with a link to the email.');
+      if (b.openFails) notes.push(plural(b.openFails, 'Gmail conversation') + ' couldn’t be opened this time.');
+      if (saved === false && userCol()) notes.push('This brief couldn’t be saved, so it will rebuild next time you open the page.');
+    }
+    if (notes.length) showNotice(notes); else hideNotice();
+
+    renderNeeds(shared ? null : b);
+    renderTop(top);
+    renderThemes(syn.themes || []);
+    renderTopics(syn.sections || []);
+    renderAll(shared ? null : b);
+    drawStrip();
+    updateArrows();
+    $('#previewBtn').textContent = shared ? 'Back to my edition' : 'Preview the shared edition';
+    if (S.owner && !shared) ensureShared(b);
+  }
+
+  function renderNeeds(b) {
+    var list = $('#needsList'); list.textContent = '';
+    var acts = b ? (b.issues || []).filter(function (i) { return i.action; }) : [];
+    acts.forEach(function (i) {
+      var li = el('li');
+      li.append(el('strong', null, i.newsletter || i.displayName));
+      li.append(el('span', null, i.action));
+      if (safeUrl(i.gmailUrl)) li.append(openLink('Open the email', i.gmailUrl));
+      list.append(li);
+    });
+    $('#needsN').textContent = acts.length ? String(acts.length) : '';
+    $('#needsSec').hidden = !acts.length;
+  }
+
+  function openStory(i) {
+    var li = document.getElementById('story-' + i); if (!li) return;
+    if (li._open) li._open();
+    li.scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block: 'start' });
+    var h = li.querySelector('h3'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+  }
+
+  function renderTop(top) {
+    var ol = $('#topList'); ol.textContent = '';
+    top.forEach(function (t, idx) {
+      var li = el('li', 'story'); li.id = 'story-' + idx;
+      var body = el('div');
+      li.append(pips(t.importance, body));
+      body.append(el('h3', null, t.title));
+      body.append(el('p', null, t.summary));
+      if (t.why) { var w = el('p', 'why'); w.append(el('strong', null, 'Why it matters: ')); w.append(document.createTextNode(t.why)); body.append(w); }
+      var names = [];
+      (t.items || []).forEach(function (id) { var x = S.lookup[id]; if (x) { var nm = x.is.newsletter || x.is.displayName; if (names.indexOf(nm) < 0) names.push(nm); } });
+      if (names.length) body.append(el('p', 'from', 'From ' + listJoin(names)));
+      var btn = el('button', 'linkbtn', 'Details and sources'); btn.type = 'button';
+      btn.setAttribute('aria-expanded', 'false');
+      var panel = null;
+      function setOpen(open) {
+        if (open && !panel) { panel = storyDetail(t); body.append(panel); }
+        if (panel) panel.hidden = !open;
+        btn.setAttribute('aria-expanded', String(open));
+        btn.textContent = open ? 'Hide details' : 'Details and sources';
+      }
+      btn.addEventListener('click', function () { setOpen(!(panel && !panel.hidden)); });
+      li._open = function () { setOpen(true); };
+      var acts = el('div', 'story-actions');
+      acts.append(btn);
+      var tb = tuneBox(t.title, t.summary);
+      if (tb) acts.append(tb);
+      body.append(acts);
+      li.append(body);
+      ol.append(li);
+    });
+    $('#topN').textContent = top.length ? String(top.length) : '';
+    $('#topSec').hidden = !top.length;
+  }
+
+  function storyDetail(t) {
+    var d = el('div', 'detail');
+    if (t.disagreement) { var dp = el('p', 'bg'); dp.append(el('strong', null, 'Not settled: ')); dp.append(document.createTextNode(t.disagreement)); d.append(dp); }
+    if (t.background) {
+      var bp = el('p', 'bg', t.background);
+      bp.append(el('small', null, 'Background from Claude’s general knowledge, which may be out of date.'));
+      d.append(bp);
+    }
+    (t.items || []).forEach(function (id) {
+      var x = S.lookup[id]; if (!x) return;
+      var s = el('div', 'src');
+      s.append(el('h4', null, (x.is.newsletter || x.is.displayName) + ': ' + x.it.headline));
+      s.append(el('p', null, x.it.summary));
+      s.append(itemLinks(x));
+      d.append(s);
+    });
+    if (S.sample) d.append(askBox(t));
+    return d;
+  }
+
+  function askBox(t) {
+    var wrap = el('div'), row = el('div', 'ask');
+    var deeper = el('button', 'btn', 'Go deeper'); deeper.type = 'button';
+    var input = el('input'); input.type = 'text'; input.placeholder = 'Or ask a question about this story';
+    input.setAttribute('aria-label', 'Ask a question about this story');
+    var ask = el('button', 'btn', 'Ask'); ask.type = 'button';
+    var out = el('div', 'answer'); out.setAttribute('aria-live', 'polite');
+    var ctl = null;
+    async function run(question) {
+      if (ctl) ctl.abort();
+      ctl = new AbortController();
+      var mine = ctl;
+      deeper.disabled = ask.disabled = true;
+      out.textContent = ''; out.append(el('p', 'wait', 'Gathering sources…'));
+      try {
+        var issues = [], seen = {};
+        (t.items || []).forEach(function (id) { var x = S.lookup[id]; if (x && !seen[x.is.key]) { seen[x.is.key] = 1; issues.push(x.is); } });
+        var texts = [];
+        if (S.owner && S.mcp && !isShared()) {
+          texts = await pool(issues, 3, async function (is) {
+            if (!is.threadId) return '';
+            try {
+              var ms = await openThread(is.threadId, true);
+              var m = ms.filter(function (z) { return String(z.id) === is.msgId; })[0] || ms[0];
+              return m ? '=== ' + (is.newsletter || is.displayName) + ' — ' + is.subject + '\n' + cleanBody(m.plaintextBody || m.snippet || '').text.slice(0, 15000) : '';
+            } catch (e) { return ''; }
+          });
+        }
+        var src = texts.filter(Boolean).join('\n\n').slice(0, 90000);
+        if (!src) src = (t.items || []).map(function (id) { var x = S.lookup[id]; return x ? (x.is.newsletter + ': ' + x.it.headline + ' — ' + x.it.summary) : ''; }).join('\n');
+        var task = question
+          ? 'Answer this question about the story: ' + question
+          : 'Give a deeper briefing on this story in under 300 words: what happened, the key specifics (names, numbers, versions, dates), what is disputed or still unknown, what it means for someone with these interests, and what to watch next.';
+        var reader = (S.owner && !isShared()) ? S.settings.profile : GENERIC_PROFILE;
+        var prompt =
+          'Reader: ' + reader + '\n\n' +
+          'Story: ' + t.title + ' — ' + t.summary + '\n\n' + task + '\n\n' +
+          'Use the sources below for facts and say which newsletter a specific claim comes from when it matters. ' +
+          'If you add background from general knowledge, start that sentence with “Background:” and keep in mind it may be out of date. ' +
+          'If the sources don’t answer the question, say so plainly. ' + POLITICS_RULE + ' ' +
+          'Plain text only: short paragraphs or lines starting with "- ", no headings, no bold.\n\nSOURCES\n' + src;
+        if (mine.signal.aborted) return;
+        out.textContent = ''; out.append(el('p', 'wait', 'Thinking…'));
+        await S.sample(prompt, Object.assign({ cache: false, signal: mine.signal, onText: function (u) { renderRich(out, u.text); } }, MODEL_DEEP));
+      } catch (e) {
+        if (codeOf(e) === 'cancelled') return;
+        if (e && e.text) renderRich(out, e.text); else out.textContent = '';
+        out.append(el('p', 'wait', errorCopy(codeOf(e))));
+      } finally {
+        if (ctl === mine) { deeper.disabled = ask.disabled = false; }
+      }
+    }
+    deeper.addEventListener('click', function () { run(''); });
+    ask.addEventListener('click', function () { var q = input.value.trim(); if (q) run(q); });
+    input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); var q = input.value.trim(); if (q) run(q); } });
+    row.append(deeper, input, ask);
+    wrap.append(row, out);
+    return wrap;
+  }
+
+  /* More like this / Less like this: owner only. Adds a short topic phrase to the profile. */
+  function tuneBox(title, summary) {
+    if (!S.owner || isShared() || !userCol()) return null;
+    var box = el('div', 'tune');
+    var more = el('button', null, 'More like this'), less = el('button', null, 'Less like this');
+    more.type = less.type = 'button';
+    var msg = el('span', 'tune-msg'); msg.setAttribute('aria-live', 'polite');
+    async function go(dir) {
+      more.disabled = less.disabled = true;
+      msg.textContent = 'Saving your preference…';
+      var phrase = '';
+      if (S.sample) {
+        try {
+          var r = await S.sample(
+            'Describe the KIND of news story below as a short topic phrase of 3 to 8 words that would also match similar future stories, ' +
+            'not this specific event (for example "ransomware attacks on hospitals" or "retail earnings reports"). Reply with only the phrase, no quotes.\n\n' +
+            'Story: ' + title + ' — ' + (summary || ''), Object.assign({ cache: false }, MODEL_EXTRACT));
+          phrase = str(r && r.text, 80).replace(/^["“'\s]+|["”'.\s]+$/g, '').replace(/;/g, ',');
+        } catch (e) { phrase = ''; }
+      }
+      if (!phrase) phrase = str(title, 80).replace(/;/g, ',');
+      var before = S.settings.profile, other = dir === 'more' ? 'less' : 'more', low = phrase.toLowerCase();
+      var list = getTune(before, dir).filter(function (x) { return x.toLowerCase() !== low; });
+      list.push(phrase);
+      if (list.length > TUNE_MAX) list = list.slice(-TUNE_MAX);
+      var olist = getTune(before, other).filter(function (x) { return x.toLowerCase() !== low; });
+      var after = setTune(setTune(before, dir, list), other, olist);
+      try {
+        await userCol().doc('settings').set(Object.assign({}, S.settings, { profile: after }));
+        S.settings.profile = after; $('#setProfile').value = after;
+        msg.textContent = 'Added “' + phrase + '” to ' + (dir === 'more' ? 'More' : 'Less') + ' like this. It applies from the next edition.';
+        var undo = el('button', null, 'Undo'); undo.type = 'button';
+        undo.addEventListener('click', async function () {
+          try {
+            await userCol().doc('settings').set(Object.assign({}, S.settings, { profile: before }));
+            S.settings.profile = before; $('#setProfile').value = before;
+            msg.textContent = 'Undone.';
+          } catch (e) { msg.textContent = 'Couldn’t undo (' + codeOf(e) + ').'; }
+          more.disabled = less.disabled = false;
+        });
+        msg.append(undo);
+      } catch (e) {
+        msg.textContent = 'Couldn’t save that (' + codeOf(e) + ').';
+        more.disabled = less.disabled = false;
+      }
+    }
+    more.addEventListener('click', function () { go('more'); });
+    less.addEventListener('click', function () { go('less'); });
+    box.append(more, less, msg);
+    return box;
+  }
+
+  function renderThemes(themes) {
+    var ul = $('#themesList'); ul.textContent = '';
+    themes.forEach(function (t) { ul.append(el('li', null, t)); });
+    $('#themesSec').hidden = !themes.length;
+  }
+
+  function itemRow(x) {
+    var li = el('li', 'item');
+    var head = el('button', 'item-head'); head.type = 'button'; head.setAttribute('aria-expanded', 'false');
+    head.append(el('b', null, x.it.headline));
+    head.append(el('small', null, (x.is.newsletter || x.is.displayName) + (x.it.importance >= 4 ? ', high priority' : '')));
+    var body = el('div', 'item-body'); body.hidden = true;
+    body.append(el('p', null, x.it.summary));
+    if (x.it.relevance && !isShared()) { var r = el('p', 'why'); r.append(el('strong', null, 'For you: ')); r.append(document.createTextNode(x.it.relevance)); body.append(r); }
+    body.append(itemLinks(x));
+    var tb = tuneBox(x.it.headline, x.it.summary);
+    if (tb) body.append(tb);
+    head.addEventListener('click', function () { body.hidden = !body.hidden; head.setAttribute('aria-expanded', String(!body.hidden)); });
+    li.append(head, body);
+    return li;
+  }
+
+  function renderTopics(sections) {
+    var box = $('#topicList'); box.textContent = '';
+    var order = {}; CAT_KEYS.forEach(function (c, i) { order[c] = i; });
+    var merged = {};
+    sections.forEach(function (s) {
+      var m = merged[s.category] || (merged[s.category] = { category: s.category, takeaway: s.takeaway, items: [] });
+      (s.items || []).forEach(function (id) { if (m.items.indexOf(id) < 0) m.items.push(id); });
+      if (!m.takeaway) m.takeaway = s.takeaway;
+    });
+    var list = Object.keys(merged).map(function (k) { return merged[k]; }).sort(function (a, b) { return order[a.category] - order[b.category]; });
+    var shown = 0;
+    list.forEach(function (s) {
+      var rows = s.items.map(function (id) { return S.lookup[id]; }).filter(function (x) { return x && !x.it.political; });
+      if (!rows.length) return;
+      shown++;
+      var det = el('details', 'topic'), sum = el('summary');
+      var dot = el('span', 'dot'); dot.style.background = 'var(--c-' + s.category + ')';
+      sum.append(dot, el('span', 't-name', CATS[s.category] || 'Other'), el('span', 't-count', plural(rows.length, 'item')));
+      if (s.takeaway) sum.append(el('span', 't-take', s.takeaway));
+      det.append(sum);
+      var ul = el('ul', 'items');
+      rows.forEach(function (x) { ul.append(itemRow(x)); });
+      det.append(ul);
+      box.append(det);
+    });
+    $('#topicSec').hidden = !shown;
+  }
+
+  function renderAll(b) {
+    var ul = $('#allList'); ul.textContent = '';
+    if (!b) { $('#allSec').hidden = true; return; }
+    var list = (b.issues || []).slice().sort(function (a, c) { return c.date - a.date; });
+    list.forEach(function (is) {
+      var li = el('li'); li.id = 'iss-' + is.msgId;
+      var row = el('button', 'row'); row.type = 'button'; row.setAttribute('aria-expanded', 'false');
+      row.append(el('span', 'time', fmtTime(is.date)));
+      var right = el('span'), who = el('span', 'who', is.newsletter || is.displayName);
+      if (is.failed) who.append(el('span', 'tag', 'not summarized'));
+      else if (is.kind && is.kind !== 'content') who.append(el('span', 'tag', is.kind === 'onboarding' ? 'sign-up' : is.kind));
+      right.append(who, el('span', 'subj', is.subject));
+      row.append(right);
+      var body = el('div', 'issue-body'); body.hidden = true;
+      var items = (is.items || []).filter(function (it) { return !it.political; });
+      var pol = (is.items || []).length - items.length;
+      if (items.length) {
+        var ulx = el('ul');
+        items.forEach(function (it) { ulx.append(el('li', null, it.headline + '. ' + it.summary)); });
+        body.append(ulx);
+      } else if (!pol) body.append(el('p', null, is.failed ? 'Claude couldn’t summarize this one. Open the email to read it.' : 'No news items in this email.'));
+      if (pol) body.append(el('p', 'muted', items.length ? plural(pol, 'political item') + ' left out of your brief.' : 'Political content, left out of your brief.'));
+      var lr = el('div', 'links');
+      if (safeUrl(is.webUrl)) lr.append(openLink('Read online', is.webUrl));
+      if (safeUrl(is.gmailUrl)) lr.append(openLink('Open the email', is.gmailUrl));
+      body.append(lr);
+      row.addEventListener('click', function () { body.hidden = !body.hidden; row.setAttribute('aria-expanded', String(!body.hidden)); });
+      li.append(row, body);
+      ul.append(li);
+    });
+    $('#allN').textContent = list.length ? String(list.length) : '';
+    $('#allSec').hidden = !list.length;
+  }
+
+  function drawStrip() {
+    var b = S.view, svg = $('#strip');
+    if (!b || !(b.issues || []).length) { $('#stripWrap').hidden = true; return; }
+    $('#stripWrap').hidden = false;
+    var W = svg.clientWidth || 600, H = 46, NS = 'http://www.w3.org/2000/svg';
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var x0 = 4, x1 = W - 4, t0 = b.windowStart, t1 = b.windowEnd;
+    function X(t) { return x0 + (x1 - x0) * Math.max(0, Math.min(1, (t - t0) / Math.max(1, t1 - t0))); }
+    var base = document.createElementNS(NS, 'line');
+    base.setAttribute('x1', x0); base.setAttribute('x2', x1); base.setAttribute('y1', 22); base.setAttribute('y2', 22);
+    base.setAttribute('stroke', 'var(--band-rule)'); base.setAttribute('stroke-width', '1');
+    svg.append(base);
+    var shared = isShared();
+    b.issues.forEach(function (is) {
+      var r = document.createElementNS(NS, 'rect'), tall = !is.kind || is.kind === 'content';
+      r.setAttribute('x', (X(is.date) - 1.5).toFixed(1)); r.setAttribute('width', 3);
+      r.setAttribute('y', tall ? 12 : 17); r.setAttribute('height', tall ? 20 : 10); r.setAttribute('rx', 1.5);
+      r.setAttribute('fill', tall ? 'var(--c-' + (is.category || 'other') + ')' : 'var(--band-muted)');
+      r.setAttribute('opacity', tall ? '1' : '.55');
+      var title = document.createElementNS(NS, 'title');
+      title.textContent = (is.newsletter || is.displayName) + ', ' + fmtTime(is.date);
+      r.append(title);
+      if (!shared) {
+        r.style.cursor = 'pointer';
+        r.addEventListener('click', function () { var tgt = document.getElementById('iss-' + is.msgId); if (tgt) tgt.scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block: 'center' }); });
+      }
+      svg.append(r);
+    });
+    var tl = document.createElementNS(NS, 'text'); tl.setAttribute('x', x0); tl.setAttribute('y', 44); tl.textContent = fmtWhen(b.windowStart, b.windowEnd);
+    var tr = document.createElementNS(NS, 'text'); tr.setAttribute('x', x1); tr.setAttribute('y', 44); tr.setAttribute('text-anchor', 'end'); tr.textContent = fmtTime(b.windowEnd);
+    svg.append(tl, tr);
+  }
+
+  /* ---------- settings ---------- */
+  function fillSettings() {
+    $('#setLabel').value = S.settings.label;
+    var hs = $('#setHours'), hv = String(S.settings.hours);
+    if (![].some.call(hs.options, function (o) { return o.value === hv; })) { var o = el('option', null, 'Always ' + hv + ' hours'); o.value = hv; hs.append(o); }
+    hs.value = hv;
+    $('#setProfile').value = S.settings.profile;
+    $('#setAm').value = S.settings.amTime; $('#setPm').value = S.settings.pmTime;
+  }
+  $('#setForm').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var hv = $('#setHours').value;
+    S.settings = {
+      label: str($('#setLabel').value, 100) || DEFAULTS.label,
+      hours: hv === 'auto' ? 'auto' : clampInt(hv, 12, 168, 24),
+      profile: strP($('#setProfile').value) || DEFAULTS.profile,
+      amTime: hhmm($('#setAm').value, null) ? $('#setAm').value : DEFAULTS.amTime,
+      pmTime: hhmm($('#setPm').value, null) ? $('#setPm').value : DEFAULTS.pmTime
+    };
+    var col = userCol(), note = $('#savedNote');
+    if (!col) { note.textContent = 'Used for this visit only.'; return; }
+    try { await col.doc('settings').set(S.settings); note.textContent = 'Saved. The next brief uses these settings; tap Refresh to rebuild today’s now.'; }
+    catch (err) { note.textContent = 'Couldn’t save settings (' + codeOf(err) + ').'; }
+  });
+  $('#previewBtn').addEventListener('click', async function () {
+    if (!S.view) return;
+    if (isShared()) { var mine = await loadDoc(briefSlot(S.view), false); if (mine) show(mine); }
+    else { await ensureShared(S.view); var sh = await loadDoc(briefSlot(S.view), true); show(sh || makeShared(S.view)); }
+    window.scrollTo(0, 0);
+  });
+
+  /* ---------- wiring ---------- */
+  $('#refreshBtn').addEventListener('click', function () { build(); });
+  $('#prevDay').addEventListener('click', function () { step(1); });
+  $('#nextDay').addEventListener('click', function () { step(-1); });
+  $('#dayBtn').addEventListener('click', toggleMenu);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('#dayMenu').hidden) { closeMenu(); $('#dayBtn').focus(); } });
+  var rt = null;
+  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(drawStrip, 150); });
+
+  async function init() {
+    setDayText(slotOf(Date.now()));
+    var caps = await Promise.all(['db', 'user', 'mcp', 'sample'].map(use));
+    S.db = caps[0]; S.user = caps[1]; S.mcp = caps[2]; S.sample = caps[3];
+    if (S.user) {
+      try { S.owner = !!(await S.user.isOwner()); } catch (e) { S.owner = false; }
+      try { S.uid = await S.user.id(); } catch (e) { S.uid = null; }
+    }
+    S.signedIn = !!(S.db && S.uid);
+    if (!S.db) {
+      setLede([{ text: 'Sign in to Claude to read this brief.' }], true);
+      return;
+    }
+    $('#foot').textContent = 'Summaries by Claude: Haiku reads each newsletter, Opus ranks and writes the brief. Summaries can contain mistakes; check the source before acting on anything.';
+    if (S.owner) {
+      $('#settings').hidden = false;
+      await loadSettings();
+      fillSettings();
+    }
+    await loadKeys();
+    updateArrows();
+    if (S.owner) {
+      /* Show the newest edition. Build here only when a scheduled edition is overdue by 30 minutes. */
+      var now = new Date(), today = dateKey(now), due = null;
+      function at(t) { var x = new Date(now); x.setHours(t.h, t.m + 30, 0, 0); return x; }
+      var am = hhmm(S.settings.amTime, { h: 6, m: 30 }), pm = hhmm(S.settings.pmTime, { h: 16, m: 30 });
+      if (now >= at(pm) && !S.slotIds[today + '-pm']) due = today + '-pm';
+      else if (now >= at(am) && now.getHours() < 12 && !S.slotIds[today + '-am']) due = today + '-am';
+      var latest = S.keys.length ? await loadDoc(S.keys[0], false) : null;
+      if (latest) { S.ownerBrief = latest; show(latest); }
+      if (due && S.mcp && S.sample) { build(); return; }
+      if (latest) return;
+      if (S.mcp && S.sample) { build(); return; }
+      setLede([{ text: 'Your first brief isn’t ready yet.' }], true);
+      showNotice(['Building a brief needs the Gmail connector and Claude, which work when this page is open in Claude.']);
+      return;
+    }
+    if (S.keys.length) { var s = await loadDoc(S.keys[0], true); if (s) { show(s); return; } }
+    setLede([{ text: 'No brief has been shared yet. Check back after the next morning or evening edition.' }], true);
+  }
+  init();
+})();
+</script>
+</body>
+</html>
